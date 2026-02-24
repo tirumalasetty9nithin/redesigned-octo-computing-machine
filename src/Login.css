@@ -1,0 +1,127 @@
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.login-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* ================= LEFT SIDE ================= */
+
+.left-section {
+  flex: 1;
+  background: linear-gradient(135deg, #ff2e2e, #ff5f5f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating wrapper handles up-down animation */
+.floating-wrapper {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* SVG styling */
+.login-illustration {
+  width: 80%;
+  max-width: 500px;
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ================= HEAD MOVEMENT ================= */
+
+/* Target ONLY character group inside SVG */
+.login-illustration #freepik--Character--inject-36 {
+  transition: transform 0.4s ease;
+  transform-origin: 140px 230px; /* Adjust slightly if needed */
+}
+
+/* Look at username */
+.look-user #freepik--Character--inject-36 {
+  transform: rotate(6deg);
+}
+
+/* Look away when typing password */
+.look-away #freepik--Character--inject-36 {
+  transform: rotate(-8deg);
+}
+
+/* ================= RIGHT SIDE ================= */
+
+.right-section {
+  flex: 1;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.login-box {
+  width: 350px;
+  animation: fadeIn 1s ease-in;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.login-box h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.login-box p {
+  margin-bottom: 20px;
+  color: #aaa;
+}
+
+.login-box input,
+.login-box select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.login-box input:focus,
+.login-box select:focus {
+  border-color: #ff2e2e;
+  outline: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #ff2e2e;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  background: #ff5f5f;
+  transform: scale(1.05);
+}
