@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+function Register() {
+  const navigate = useNavigate();
+
+  const [role, setRole] = useState("user");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleRegister = () => {
+    if (!email || !password) {
+      alert("Fill all fields");
+      return;
+    }
+
+    const existing =
+      JSON.parse(localStorage.getItem("users")) || [];
+
+    const alreadyExists = existing.find(
+      (u) => u.email === email
+    );
+
+    if (alreadyExists) {
+      alert("User already exists");
+      return;
+    }
+
+    const newUser = { email, password, role };
+
+    const updated = [...existing, newUser];
+
+    localStorage.setItem("users", JSON.stringify(updated));
+
+    alert("Account created successfully");
+    navigate("/login");
+  };
+
+  return (
+    <div style={container}>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        style={card}
+      >
+        <h2 style={{ marginBottom: "20px" }}>
+          Create Account
+        </h2>
+
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+          style={input}
+        >
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={input}
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={input}
+        />
+
+        <button onClick={handleRegister} style={button}>
+          Register
+        </button>
+      </motion.div>
+    </div>
+  );
+}
+
+const container = {
+  height: "100vh",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  background: "linear-gradient(135deg, #0f172a, #1e293b)"
+};
+
+const card = {
+  background: "white",
+  padding: "40px",
+  borderRadius: "12px",
+  width: "350px",
+  boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
+  display: "flex",
+  flexDirection: "column",
+  gap: "15px"
+};
+
+const input = {
+  padding: "10px",
+  borderRadius: "6px",
+  border: "1px solid #ccc"
+};
+
+const button = {
+  background: "#16a34a",
+  color: "white",
+  padding: "10px",
+  border: "none",
+  borderRadius: "6px",
+  cursor: "pointer"
+};
+
+export default Register;
